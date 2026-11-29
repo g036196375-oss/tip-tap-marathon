@@ -406,7 +406,7 @@ footer{text-align:center;padding:30px 0 90px;opacity:.7;font-size:.85em}
 const FORM_ENDPOINT = "";
 const EMAILS = "b3194969@gmail.com,nechami694@gmail.com";
 
-(() => {
+try {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* --- rain of ט י פ . ט פ . --- */
@@ -445,27 +445,28 @@ const EMAILS = "b3194969@gmail.com,nechami694@gmail.com";
   });
 
   /* --- reveal on scroll --- */
-  const io = new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-  }), {threshold: .05});
-  document.querySelectorAll('.rv').forEach(el => io.observe(el));
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    }), {threshold: .05});
+    document.querySelectorAll('.rv').forEach(el => io.observe(el));
+  }
 
   /* --- price counters --- */
-  const co = new IntersectionObserver(es => es.forEach(e => {
-    if (!e.isIntersecting) return;
-    co.unobserve(e.target);
-    const el = e.target, to = +el.dataset.to;
-    if (reduce) return;
-    const t0 = performance.now(), dur = 1400;
-    const tick = now => {
-      const p = Math.min(1, (now - t0) / dur), eased = 1 - Math.pow(1 - p, 3);
-      el.textContent = Math.round(to * eased);
-      if (p < 1) requestAnimationFrame(tick);
-    };
+  // counters run when the prices come into view (checked on scroll, see onScroll)
+  let counters = reduce ? [] : [...document.querySelectorAll('.count')];
+  const runCount = (el, delay) => {
+    const to = +el.dataset.to, dur = 1600;
     el.textContent = '0';
-    requestAnimationFrame(tick);
-  }), {threshold: .6});
-  document.querySelectorAll('.count').forEach(el => co.observe(el));
+    setTimeout(() => {
+      const t0 = Date.now();
+      const timer = setInterval(() => {
+        const p = Math.min(1, (Date.now() - t0) / dur), eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = Math.round(to * eased);
+        if (p >= 1) clearInterval(timer);
+      }, 30);
+    }, delay);
+  };
 
   /* --- scroll-driven: progress, parallax, floating CTA --- */
   const bar = document.getElementById('progress');
@@ -483,6 +484,11 @@ const EMAILS = "b3194969@gmail.com,nechami694@gmail.com";
     pending = pending.filter(el => {
       if (el.classList.contains('in')) return false;
       if (el.getBoundingClientRect().top < innerHeight * 0.95) { el.classList.add('in'); return false; }
+      return true;
+    });
+    let k = 0;
+    counters = counters.filter(el => {
+      if (el.getBoundingClientRect().top < innerHeight * 0.9) { runCount(el, 300 + k++ * 350); return false; }
       return true;
     });
     bar.style.transform = `scaleX(${h > 0 ? y / h : 0})`;
@@ -506,7 +512,7 @@ const EMAILS = "b3194969@gmail.com,nechami694@gmail.com";
     floatCta.classList.toggle('show', y > innerHeight * 0.9 && cr.top > innerHeight * 0.6);
     ticking = false;
   };
-  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, {passive: true});
+  addEventListener('scroll', onScroll, {passive: true});
   addEventListener('resize', onScroll);
   onScroll();
 
@@ -540,7 +546,7 @@ const EMAILS = "b3194969@gmail.com,nechami694@gmail.com";
         if (!r.ok) throw 0;
         form.reset();
         status.textContent = 'קיבלנו! נחזור אלייך בהקדם, בעז״ה. ☔';
-      } catch {
+      } catch (err) {
         status.textContent = 'משהו השתבש. אפשר להתקשר או לשלוח וואטסאפ 👇';
       }
     } else {
@@ -549,7 +555,10 @@ const EMAILS = "b3194969@gmail.com,nechami694@gmail.com";
       status.textContent = 'נפתח מייל מוכן – רק ללחוץ "שלח". ✉️';
     }
   });
-})();
+} catch (err) {
+  // if anything fails, never leave text hidden
+  document.documentElement.classList.remove('js');
+}
 </script>
 </body>
 </html>
