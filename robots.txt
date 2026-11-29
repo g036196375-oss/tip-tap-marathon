@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://g036196375-oss.github.io/tip-tap-marathon/sitemap.xml
