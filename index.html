@@ -22,6 +22,8 @@
 <meta property="og:image" content="https://g036196375-oss.github.io/tip-tap-marathon/assets/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="631">
+<meta property="og:image:alt" content="טיפת מים מתחת למטרייה צהובה – תתכונני לגשמי ברכה">
+<meta name="twitter:image:alt" content="טיפת מים מתחת למטרייה צהובה – תתכונני לגשמי ברכה">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="תתכונני לגשמי ברכה. מרתון פרסום חורפי וסוער">
 <meta name="twitter:description" content="מודעה מוכנה לדפוס תוך 4 ימי עסקים. מוגבל ל-9 מודעות בלבד!">
@@ -29,6 +31,7 @@
 
 <script>document.documentElement.classList.add('js')</script>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" as="image" href="assets/hero-umbrella.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -52,6 +55,20 @@
     {"@type": "Offer", "name": "3 מודעות ראשונות", "price": "1000", "priceCurrency": "ILS"},
     {"@type": "Offer", "name": "3 מודעות הבאות", "price": "1200", "priceCurrency": "ILS"},
     {"@type": "Offer", "name": "3 מודעות אחרונות", "price": "1400", "priceCurrency": "ILS"}
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "למי מתאים המרתון הזה?",
+     "acceptedAnswer": {"@type": "Answer", "text": "אם יש לך מוצר או עסק מצוין, ואת רק צריכה את הדרך לשווק אותו בצורה הכי טובה והכי מוכרת, תקפצי על ההזדמנות."}},
+    {"@type": "Question", "name": "למי זה פחות מתאים?",
+     "acceptedAnswer": {"@type": "Answer", "text": "אם עדיין לא ברור לך עצמך מה המוצר שלך, ואת בשלבי התחלה וגיבוש וגישוש, בהצלחה רבה! רק חכי קצת לפני שאת יוצאת בפרסום."}},
+    {"@type": "Question", "name": "איך זה עובד?",
+     "acceptedAnswer": {"@type": "Answer", "text": "את מתקשרת אלינו או משאירה פרטים כאן בדף. אנחנו עובדות על המודעה שלך, ותוך 4 ימי עסקים בעז״ה יש לך מודעה מוכנה."}}
   ]
 }
 </script>
@@ -206,11 +223,33 @@ footer{text-align:center;padding:30px 0 90px;opacity:.7;font-size:.85em}
 .float .btn span{padding:.4em 1.2em}
 
 /* lightbox */
-.lb{position:fixed;inset:0;background:rgba(10,11,50,.92);display:none;place-items:center;z-index:60;padding:4vh 4vw;cursor:zoom-out}
+.lb{position:fixed;inset:0;background:rgba(10,11,50,.94);display:none;place-items:center;z-index:60;padding:5vh 4vw 9vh;cursor:zoom-out;touch-action:pan-y}
 .lb.open{display:grid;animation:fade .3s}
-.lb img{max-height:92vh;width:auto;box-shadow:0 20px 60px rgba(0,0,0,.6)}
-.lb button{position:absolute;top:16px;right:20px;background:none;border:0;color:var(--cream);font-size:42px;cursor:pointer;line-height:1}
+.lb img{max-height:84vh;max-width:min(92vw,900px);width:auto;box-shadow:0 20px 60px rgba(0,0,0,.6);cursor:default;transition:opacity .25s,transform .25s}
+.lb img.swap{opacity:0;transform:scale(.97)}
+.lb button{position:absolute;background:none;border:0;color:var(--cream);cursor:pointer;line-height:1;font-family:var(--body)}
+.lb .lb-close{top:14px;right:20px;font-size:44px}
+.lb .lb-nav{top:50%;translate:0 -50%;font-size:34px;width:56px;height:56px;border-radius:50%;background:rgba(249,251,242,.1);transition:background .2s,transform .2s}
+.lb .lb-nav:hover{background:var(--yellow);color:var(--navy)}
+.lb .lb-prev{right:2vw}.lb .lb-next{left:2vw}
+.lb .lb-cap{position:absolute;bottom:2.5vh;left:0;right:0;text-align:center;font-size:.85em;opacity:.85;padding:0 70px}
 @keyframes fade{from{opacity:0}}
+body.lb-open{overflow:hidden}
+body.lb-open .float{transform:translateY(140%)}
+
+/* interaction polish */
+a:focus-visible,button:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+a,button{-webkit-tap-highlight-color:transparent}
+.card{position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .35s;
+  background:radial-gradient(260px circle at var(--mx,50%) var(--my,30%),rgba(111,228,214,.18),transparent 70%)}
+.card:hover::before{opacity:1}
+.card>*{position:relative}
+.ad.in{transition:opacity .6s ease,transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .4s}
+@media (pointer:fine){.umbrella{transition:transform .8s cubic-bezier(.2,.8,.2,1)}}
+.ad.in:hover{box-shadow:0 18px 40px rgba(0,0,0,.45)}
+input[aria-invalid="true"]{border-color:var(--orange)}
+.btn[disabled]{opacity:.7;cursor:wait}
 
 /* responsive */
 @media (max-width:860px){
@@ -228,11 +267,15 @@ footer{text-align:center;padding:30px 0 90px;opacity:.7;font-size:.85em}
   .umbrella{margin-inline:auto;width:58vw}
   .rain{inset-inline:2vw}
   .float{left:50%;translate:-50% 0}
+  .lb{padding:7vh 3vw 12vh}
+  .lb .lb-nav{top:auto;bottom:1.6vh;translate:none;width:48px;height:48px;font-size:28px}
+  .lb .lb-cap{bottom:calc(1.6vh + 12px);padding:0 64px;font-size:.75em}
 }
+/* "reduce motion" devices: keep the gentle effects (rain, fades, counters, ribbon), drop the big moves */
 @media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition:none!important}
-  .js .rv:not(.in){opacity:1;transform:none}
-  .hero h1 .w{opacity:1;transform:none}
+  .umbrella,.who .amp,.arrow,.drop-run img{animation:none}
+  .js .rv:not(.in){transform:none}
+  .hero h1 .w{transform:none}
   html{scroll-behavior:auto}
 }
 </style>
@@ -245,15 +288,15 @@ footer{text-align:center;padding:30px 0 90px;opacity:.7;font-size:.85em}
   <p class="bsd">בסיעתא דשמיא</p>
   <div class="sky">
     <div class="rain" id="rain" aria-hidden="true"></div>
-    <img class="umbrella" id="umbrella" src="assets/hero-umbrella.webp" width="1100" height="1487" alt="טיפת מים מחייכת מתחת למטרייה צהובה – טיפ. טפ. מרתון פרסום">
+    <img class="umbrella" id="umbrella" src="assets/hero-umbrella.webp" width="1100" height="1487" fetchpriority="high" alt="טיפת מים מחייכת מתחת למטרייה צהובה – טיפ. טפ. מרתון פרסום">
   </div>
   <div class="hero-copy">
     <p class="zz rv">העסק שלך זז.</p>
     <p class="rv d1">אבל את רוצה לתת לו קצב ואנרגיה.<br>לקוחות זורמים וממליצים.<br>מכירות שנסגרות בקלות.</p>
     <h1 id="headline" aria-label="תתכונני לגשמי ברכה.">תתכונני<br>לגשמי ברכה.</h1>
   </div>
-  <div class="ribbons" aria-hidden="true">
-    <div class="ribbon r-teal"><div class="track" data-repeat="טיפ. טפ."></div></div>
+  <div class="ribbons">
+    <div class="ribbon r-teal" aria-hidden="true"><div class="track" data-repeat="טיפ. טפ."></div></div>
     <p class="ribbon r-orange">בתיה קהן ונחמי צימרמן במרתון פרסום חורפי וסוער.</p>
   </div>
   <div class="intro wrap">
@@ -399,7 +442,13 @@ footer{text-align:center;padding:30px 0 90px;opacity:.7;font-size:.85em}
 <footer>בסיעתא דשמיא · טיפ. טפ. – מרתון פרסום · בתיה קהן &amp; נחמי צימרמן</footer>
 
 <div class="float" id="floatCta"><a class="btn" href="#contact"><span>לשריון מקום</span><i aria-hidden="true">←</i></a></div>
-<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="תצוגה מוגדלת"><button type="button" aria-label="סגירה">×</button><img alt=""></div>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="תצוגה מוגדלת של דוגמאות">
+  <button type="button" class="lb-close" aria-label="סגירה">×</button>
+  <button type="button" class="lb-nav lb-prev" aria-label="הדוגמה הקודמת">→</button>
+  <img alt="">
+  <button type="button" class="lb-nav lb-next" aria-label="הדוגמה הבאה">←</button>
+  <p class="lb-cap" aria-live="polite"></p>
+</div>
 
 <script>
 /* כתובת שירות טופס (למשל Formspree). כשהיא ריקה, הטופס פותח מייל מוכן לשליחה. */
@@ -425,7 +474,7 @@ try {
     s.textContent = seq.repeat(8);
     s.style.animationDuration = (big ? 9 : 15) + Math.random() * 8 + 's';
     s.style.animationDelay = -Math.random() * 20 + 's';
-    if (reduce) s.style.animation = 'none';
+    if (reduce) s.style.animationDuration = 30 + Math.random() * 10 + 's';  // slower, calmer rain
     col.appendChild(s);
     rain.appendChild(col);
   }
@@ -454,7 +503,7 @@ try {
 
   /* --- price counters --- */
   // counters run when the prices come into view (checked on scroll, see onScroll)
-  let counters = reduce ? [] : [...document.querySelectorAll('.count')];
+  let counters = [...document.querySelectorAll('.count')];
   const runCount = (el, delay) => {
     const to = +el.dataset.to, dur = 1600;
     el.textContent = '0';
@@ -516,31 +565,121 @@ try {
   addEventListener('resize', onScroll);
   onScroll();
 
-  /* --- lightbox --- */
-  const lb = document.getElementById('lb'), lbImg = lb.querySelector('img');
-  let lastFocus = null;
-  document.querySelectorAll('.ad').forEach(b => b.addEventListener('click', () => {
-    const img = b.querySelector('img');
-    lbImg.src = img.src; lbImg.alt = img.alt;
-    lastFocus = b; lb.classList.add('open'); lb.querySelector('button').focus();
-  }));
-  const close = () => { lb.classList.remove('open'); if (lastFocus) lastFocus.focus(); };
-  lb.addEventListener('click', close);
-  addEventListener('keydown', e => { if (e.key === 'Escape' && lb.classList.contains('open')) close(); });
+  /* --- lightbox: browse all samples with arrows, keys and swipe --- */
+  const lb = document.getElementById('lb'), lbImg = lb.querySelector('img'), lbCap = lb.querySelector('.lb-cap');
+  const ads = [...document.querySelectorAll('.ad')];
+  const shots = ads.map(b => b.querySelector('img'));
+  let cur = 0, lastFocus = null;
+  const show = i => {
+    cur = (i + shots.length) % shots.length;
+    const src = shots[cur].src, alt = shots[cur].alt;
+    lbImg.classList.add('swap');
+    setTimeout(() => { lbImg.src = src; lbImg.alt = alt; lbImg.classList.remove('swap'); }, lb.classList.contains('open') ? 150 : 0);
+    lbCap.textContent = `${cur + 1} / ${shots.length} · ${alt.replace('דוגמת מודעה: ', '')}`;
+    [cur + 1, cur - 1].forEach(j => { const im = new Image(); im.src = shots[(j + shots.length) % shots.length].src; });
+  };
+  const open = i => {
+    lastFocus = ads[i]; show(i);
+    lb.classList.add('open'); document.body.classList.add('lb-open');
+    lb.querySelector('.lb-close').focus();
+    if (typeof gtag === 'function') gtag('event', 'view_sample', {sample: shots[i].alt});
+  };
+  const close = () => {
+    lb.classList.remove('open'); document.body.classList.remove('lb-open');
+    if (lastFocus) lastFocus.focus();
+  };
+  ads.forEach((b, i) => b.addEventListener('click', () => open(i)));
+  lb.querySelector('.lb-close').addEventListener('click', close);
+  lb.querySelector('.lb-next').addEventListener('click', e => { e.stopPropagation(); show(cur + 1); });
+  lb.querySelector('.lb-prev').addEventListener('click', e => { e.stopPropagation(); show(cur - 1); });
+  lbImg.addEventListener('click', e => { e.stopPropagation(); show(cur + 1); });
+  lb.addEventListener('click', e => { if (e.target === lb || e.target === lbCap) close(); });
+  addEventListener('keydown', e => {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') close();
+    else if (e.key === 'ArrowLeft') show(cur + 1);   // RTL: left = next
+    else if (e.key === 'ArrowRight') show(cur - 1);
+    else if (e.key === 'Tab') {                     // keep focus inside the viewer
+      const f = [...lb.querySelectorAll('button')], idx = f.indexOf(document.activeElement);
+      e.preventDefault(); f[(idx + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
+    }
+  });
+  let sx = null;
+  lb.addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, {passive: true});
+  lb.addEventListener('touchend', e => {
+    if (sx === null) return;
+    const dx = e.changedTouches[0].clientX - sx; sx = null;
+    if (Math.abs(dx) > 45) show(cur + (dx > 0 ? 1 : -1));  // RTL: swipe right = next
+  });
+
+  /* --- pointer polish (desktop only): umbrella follows the mouse, card glow, sample tilt --- */
+  if (!reduce && matchMedia('(pointer:fine)').matches) {
+    const hero = document.querySelector('.hero');
+    hero.addEventListener('pointermove', e => {
+      const mx = e.clientX / innerWidth - .5, my = e.clientY / innerHeight - .5;
+      umb.style.transform = `translate(${mx * 22}px, ${my * 12}px)`;
+      colsEls.forEach(c => c.style.marginInlineStart = `${mx * c.dataset.speed * 40}px`);
+    });
+    hero.addEventListener('pointerleave', () => { umb.style.transform = ''; });
+    document.querySelectorAll('.card').forEach(c => c.addEventListener('pointermove', e => {
+      const r = c.getBoundingClientRect();
+      c.style.setProperty('--mx', `${e.clientX - r.left}px`);
+      c.style.setProperty('--my', `${e.clientY - r.top}px`);
+    }));
+    ads.forEach(b => {
+      b.addEventListener('pointermove', e => {
+        if (!b.classList.contains('in')) return;
+        const r = b.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+        b.style.transform = `perspective(800px) rotateY(${x * 8}deg) rotateX(${-y * 8}deg) translateY(-4px)`;
+      });
+      b.addEventListener('pointerleave', () => { b.style.transform = ''; });
+    });
+  }
+
+  /* --- the teal ribbon speeds up while scrolling --- */
+  const tealAnim = (document.querySelector('.r-teal .track').getAnimations || (() => []))
+    .call(document.querySelector('.r-teal .track'))[0];
+  if (tealAnim && !reduce) {
+    let lastY = scrollY, boost = 0;
+    addEventListener('scroll', () => { boost = Math.min(6, boost + Math.abs(scrollY - lastY) / 40); lastY = scrollY; }, {passive: true});
+    setInterval(() => { boost *= .85; tealAnim.playbackRate = 1 + boost; }, 60);
+  }
+
+  /* --- click tracking for Google Analytics (only once a gtag is installed) --- */
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a'); if (!a || typeof gtag !== 'function') return;
+    const h = a.getAttribute('href') || '';
+    const method = h.startsWith('tel:') ? 'phone' : h.includes('wa.me') ? 'whatsapp' : h.startsWith('mailto:') ? 'email' : h === '#contact' ? 'cta' : '';
+    if (method) gtag('event', method === 'cta' ? 'cta_click' : 'contact', {method, label: a.textContent.trim().slice(0, 40)});
+  });
 
   /* --- lead form --- */
   const form = document.getElementById('leadForm'), status = document.getElementById('formStatus');
+  const fName = document.getElementById('f-name'), fPhone = document.getElementById('f-phone'), submitBtn = form.querySelector('button[type=submit]');
+  const phoneOk = v => /^(\+?972|0)\d{8,9}$/.test(v.replace(/[\s.\-()]/g, ''));
+  [fName, fPhone].forEach(f => f.addEventListener('input', () => f.removeAttribute('aria-invalid')));
+  fPhone.addEventListener('blur', () => { if (fPhone.value && !phoneOk(fPhone.value)) fPhone.setAttribute('aria-invalid', 'true'); });
+  let started = false;
+  form.addEventListener('focusin', () => {
+    if (!started && typeof gtag === 'function') gtag('event', 'form_start');
+    started = true;
+  });
   form.addEventListener('submit', async e => {
     e.preventDefault();
     const d = Object.fromEntries(new FormData(form));
     if (d._gotcha) return;
-    if (!d.name.trim() || d.phone.replace(/\D/g, '').length < 9) {
-      status.textContent = 'נא למלא שם ומספר טלפון תקין 🙂';
+    const badName = !d.name.trim(), badPhone = !phoneOk(d.phone);
+    const mark = (f, bad) => bad ? f.setAttribute('aria-invalid', 'true') : f.removeAttribute('aria-invalid');
+    mark(fName, badName); mark(fPhone, badPhone);
+    if (badName || badPhone) {
+      status.textContent = badName ? 'נא למלא שם 🙂' : 'נא למלא מספר טלפון תקין 🙂';
+      (badName ? fName : fPhone).focus();
       return;
     }
     if (typeof gtag === 'function') gtag('event', 'generate_lead');
     if (FORM_ENDPOINT) {
       status.textContent = 'שולחת...';
+      submitBtn.disabled = true;
       try {
         const r = await fetch(FORM_ENDPOINT, {method: 'POST', headers: {'Accept': 'application/json', 'Content-Type': 'application/json'}, body: JSON.stringify(d)});
         if (!r.ok) throw 0;
@@ -549,6 +688,7 @@ try {
       } catch (err) {
         status.textContent = 'משהו השתבש. אפשר להתקשר או לשלוח וואטסאפ 👇';
       }
+      submitBtn.disabled = false;
     } else {
       const body = `שם: ${d.name}\nטלפון: ${d.phone}\nעסק/מוצר: ${d.business}\n\n${d.message}`;
       location.href = `mailto:${EMAILS}?subject=${encodeURIComponent('הרשמה למרתון טיפ. טפ.')}&body=${encodeURIComponent(body)}`;
