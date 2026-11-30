@@ -266,12 +266,25 @@ var ADS = ["assets/ad0.webp", "assets/ad1.webp", "assets/ad2.webp", "assets/ad3.
     items = items.filter(function(el){
       var r = el.getBoundingClientRect();
       var atEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 4;
-      var trig = atEnd || (el.classList.contains('rain') ? r.top < innerHeight * .8 : r.top < innerHeight * .9);
-      if (trig) { el.classList.add(el.classList.contains('rain') ? 'go' : 'in'); return false; }
+      var isRain = el.classList.contains('rain');
+      if (isRain) {
+        if (!el._ready) return true;                                   // wait for the letters' image
+        var top = stage.getBoundingClientRect().top + (+el.dataset.region) * s;
+        var trig = top < innerHeight * .8 || atEnd;
+      } else var trig = atEnd || r.top < innerHeight * .9;
+      if (trig) { el.classList.add(isRain ? 'go' : 'in'); return false; }
       return true;
     });
   }
   addEventListener('scroll', check, {passive:true}); addEventListener('resize', check);
+  // each rain waits for its sprite image, so the letters are seen falling (not already in place)
+  [].forEach.call(document.querySelectorAll('.rain'), function(rn){
+    var url = (getComputedStyle(rn.querySelector('i')).backgroundImage.match(/url\(["']?(.*?)["']?\)/) || [])[1];
+    function ready(){ rn._ready = true; setTimeout(check, 350); }
+    if (!url) return ready();
+    var im = new Image(); im.onload = im.onerror = ready; im.src = url;
+    if (im.complete) ready();
+  });
   setTimeout(check, 250);
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) check(); }); });
