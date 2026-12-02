@@ -163,8 +163,8 @@ textarea.fld{padding-top:4px}
 <div class="card rv" style="left:156.7px;top:3256.2px;width:493.9px;height:501.1px"><img src="assets/card0.webp" alt=""></div>
 <div class="card rv" style="left:713.5px;top:3256.2px;width:493.9px;height:501.1px"><img src="assets/card1.webp" alt=""></div>
 <div class="card rv" style="left:1270.3px;top:3256.2px;width:493.9px;height:501.1px"><img src="assets/card2.webp" alt=""></div>
-<div class="boat vid" id="boat" data-still="&lt;img src=&quot;assets/boat.webp&quot; alt=&quot;טיפת מים מצביעה למעלה מתוך מטרייה הפוכה&quot; style=&quot;position:absolute;left:83.0px;top:111.6px;width:590.0px;height:775.8px&quot;&gt;" style="left:1248.2px;top:3499.4px;width:859.6px;height:881.9px;-webkit-mask-image:url(video/mask_boat.png);mask-image:url(video/mask_boat.png);-webkit-mask-size:100% 100%;mask-size:100% 100%"><video src="video/boat.webm" autoplay muted loop playsinline aria-label="טיפת מים מצביעה למעלה מתוך מטרייה הפוכה" style="position:absolute;left:0;top:0;width:100%;height:100%"></video></div>
-<div class="runner vid" id="runner" data-still="&lt;img src=&quot;assets/runner.webp&quot; alt=&quot;טיפת מים רצה במגפיים צהובים&quot; style=&quot;position:absolute;left:-31.5px;top:-226.3px;width:846.2px;height:987.1px&quot;&gt;" style="left:30.1px;top:6682.3px;width:771.9px;height:842.8px;-webkit-mask-image:url(video/mask_runner.png);mask-image:url(video/mask_runner.png);-webkit-mask-size:100% 100%;mask-size:100% 100%"><video src="video/runner.webm" autoplay muted loop playsinline aria-label="טיפת מים רצה במגפיים צהובים" style="position:absolute;left:0;top:0;width:100%;height:100%"></video></div>
+<div class="boat vid" id="boat" data-still="&lt;img src=&quot;assets/boat.webp&quot; alt=&quot;טיפת מים מצביעה למעלה מתוך מטרייה הפוכה&quot; style=&quot;position:absolute;left:83.0px;top:111.6px;width:590.0px;height:775.8px&quot;&gt;" style="left:1248.2px;top:3499.4px;width:859.6px;height:881.9px;-webkit-mask-image:url(video/mask_boat.png);mask-image:url(video/mask_boat.png);-webkit-mask-size:100% 100%;mask-size:100% 100%"><img src="video/boat.webp" alt="טיפת מים מצביעה למעלה מתוך מטרייה הפוכה" style="position:absolute;left:0;top:0;width:100%;height:100%"></div>
+<div class="runner vid" id="runner" data-still="&lt;img src=&quot;assets/runner.webp&quot; alt=&quot;טיפת מים רצה במגפיים צהובים&quot; style=&quot;position:absolute;left:-31.5px;top:-226.3px;width:846.2px;height:987.1px&quot;&gt;" style="left:30.1px;top:6682.3px;width:771.9px;height:842.8px;-webkit-mask-image:url(video/mask_runner.png);mask-image:url(video/mask_runner.png);-webkit-mask-size:100% 100%;mask-size:100% 100%"><img src="video/runner.webp" alt="טיפת מים רצה במגפיים צהובים" style="position:absolute;left:0;top:0;width:100%;height:100%"></div>
 <div class="umb" id="umb" style="left:351.7px;top:313.3px;width:684.7px;height:925.4px"><img src="assets/umbrella.webp" alt="טיפת מים מתחת למטרייה צהובה"></div>
 <div class="ribbons rv" style="left:0.0px;top:1776.0px;width:1920.0px;height:240.0px">
  <svg width="1920" height="240" style="position:absolute;left:0;top:0"><polygon class="tealpoly" points="0,151 1920.0,29 1920.0,93 0,215" fill="#6ee3d5"/></svg>
@@ -275,11 +275,6 @@ var ADS = ["assets/ad0.webp", "assets/ad1.webp", "assets/ad2.webp", "assets/ad3.
     anims.forEach(function(a){ a.currentTime = cur * T; }); if (cur !== t) raf = requestAnimationFrame(step); }
   function scrub(){ if (anims && !raf) raf = requestAnimationFrame(step); }
   fit(); addEventListener('resize', fit); addEventListener('scroll', scrub, {passive:true});
-  [].forEach.call(document.querySelectorAll('.vid'), function(w){
-    var v = w.querySelector('video');
-    function back(){ w.innerHTML = w.dataset.still; w.style.webkitMaskImage = w.style.maskImage = 'none'; }
-    if (!v.canPlayType('video/webm; codecs="vp9"')) back(); else v.addEventListener('error', back);
-  });
   function startRain(){
     rain0.classList.add('go');
     if (still || !rain0.getAnimations) return;
