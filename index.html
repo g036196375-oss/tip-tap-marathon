@@ -257,7 +257,7 @@ textarea.fld{padding-top:4px}
 </div></div></div>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="דוגמה מוגדלת"><button class="x" aria-label="סגירה">×</button><button class="pv" aria-label="הקודמת">→</button><img alt="דוגמת מודעה"><button class="nx" aria-label="הבאה">←</button></div>
 <script>
-var FORM_ENDPOINT = "";   // Formspree address (optional); empty = opens a ready e-mail
+var FORM_ENDPOINT = "https://formspree.io/f/moedgkpq";   // Formspree address (optional); empty = opens a ready e-mail
 var EMAILS = "b3194969@gmail.com,nechami694@gmail.com";
 var ADS = ["assets/ad0.webp", "assets/ad1.webp", "assets/ad2.webp", "assets/ad3.webp", "assets/ad4.webp", "assets/ad5.webp", "assets/ad6.webp", "assets/ad7.webp"], SPL = [{"w": 33.0, "h": 28.0, "sx": 0.0, "sy": 0.0}, {"w": 8.5, "h": 17.0, "sx": 34.0, "sy": 0.0}, {"w": 30.5, "h": 28.0, "sx": 43.5, "sy": 0.0}, {"w": 7.5, "h": 6.5, "sx": 75.0, "sy": 0.0}];
 (function(){
@@ -359,7 +359,7 @@ var ADS = ["assets/ad0.webp", "assets/ad1.webp", "assets/ad2.webp", "assets/ad3.
     nm.setAttribute('aria-invalid', !d.name.trim()); ph.setAttribute('aria-invalid', !ok(d.phone));
     if (!d.name.trim() || !ok(d.phone)) { st.textContent = !d.name.trim() ? 'נא למלא שם 🙂' : 'נא למלא מספר טלפון תקין 🙂'; (!d.name.trim() ? nm : ph).focus(); return; }
     if (FORM_ENDPOINT) {
-      st.textContent = 'שולחת...';
+      st.textContent = 'שולחת...'; d._subject = 'הרשמה למרתון טיפ. טפ. – ' + d.name;
       fetch(FORM_ENDPOINT, {method:'POST', headers:{'Accept':'application/json','Content-Type':'application/json'}, body: JSON.stringify(d)})
         .then(function(r){ if (!r.ok) throw 0; form.reset(); st.textContent = 'קיבלנו! נחזור אלייך בהקדם, בעז"ה ☔'; })
         .catch(function(){ st.textContent = 'משהו השתבש. אפשר להתקשר או לכתוב לנו במייל'; });
